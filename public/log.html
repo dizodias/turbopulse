@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; img-src 'self' data:;"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TurboPulse — Registro</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="log-page">
+    <div class="ambient" aria-hidden="true">
+      <div class="orb orb-a"></div>
+      <div class="orb orb-b"></div>
+    </div>
+    <header class="log-header glass-surface">
+      <div>
+        <h1 data-i18n="logWindowTitle">Registro do que foi otimizado</h1>
+        <p class="log-live"><span class="dot"></span> <span data-i18n="logLive">Ao vivo</span></p>
+      </div>
+      <span class="version-pill" id="log-version">v0.3.0</span>
+    </header>
+    <main class="log-stream" id="log-stream">
+      <p class="insight-empty" id="log-empty" data-i18n="logEmpty">
+        Ainda não há nada aqui. Use Acelerar agora para ver o que muda.
+      </p>
+    </main>
+    <script type="module" src="log.js"></script>
+  </body>
+</html>

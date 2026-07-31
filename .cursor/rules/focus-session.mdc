@@ -1,0 +1,14 @@
+---
+description: Focus Mode session lifecycle and restore-on-close contract
+alwaysApply: true
+---
+
+# Focus Mode & session lifecycle
+
+- Focus Mode = temporary performance state for the current session.
+- Before apply: write a SessionSnapshot (what changed, profile, metrics before).
+- While active: show clear UI status that optimizations are session-scoped.
+- On Focus OFF or app quit: restore session-only actions; keep only opt-in persistent changes.
+- On crash mid-Focus: next launch must offer/restore from last snapshot.
+- Do not imply permanent “PC fix” unless the user opted into persistence.
+- Copy must explain close behavior before the first Focus activation.

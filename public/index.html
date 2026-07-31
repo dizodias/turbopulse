@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; img-src 'self' data:;"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TurboPulse</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="ambient" aria-hidden="true">
+      <div class="orb orb-a"></div>
+      <div class="orb orb-b"></div>
+      <div class="orb orb-c"></div>
+    </div>
+
+    <!-- Splash 5s (estilo TurboSpace) -->
+    <div id="splash" class="splash-shell active" aria-live="polite" aria-busy="true">
+      <div class="splash-panel">
+        <div class="brand-lockup brand-lockup--splash" aria-label="TurboPulse">
+          <img class="brand-logo" src="turbo_pulse_logo.svg" alt="" width="80" height="80" />
+          <h1 class="brand-name" data-i18n="appName">TurboPulse</h1>
+        </div>
+        <p id="splash-msg" class="splash-msg">…</p>
+        <div
+          class="splash-progress-wrap"
+          id="splash-progress"
+          role="progressbar"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+        >
+          <div id="splash-bar" class="splash-bar"></div>
+        </div>
+        <p id="splash-credit" class="splash-credit" data-i18n="splashCredit">
+          a dizodias digital engineering software
+        </p>
+      </div>
+    </div>
+
+    <div id="shell" class="shell">
+      <header id="titlebar">
+        <div class="brand-lockup brand-lockup--title" aria-label="TurboPulse">
+          <img class="brand-logo" src="turbo_pulse_logo.svg" alt="" width="22" height="22" />
+          <span class="brand-name" data-i18n="appName">TurboPulse</span>
+        </div>
+        <div class="win-controls no-drag">
+          <button type="button" class="win-btn" id="btn-win-min" title="Minimizar" aria-label="Minimizar">
+            <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
+              <path d="M1 5h8" stroke="currentColor" stroke-width="1.2" />
+            </svg>
+          </button>
+          <button type="button" class="win-btn" id="btn-win-max" title="Maximizar" aria-label="Maximizar">
+            <svg id="icon-max" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
+              <rect x="1.5" y="1.5" width="7" height="7" fill="none" stroke="currentColor" stroke-width="1.2" />
+            </svg>
+            <svg id="icon-restore" class="hidden" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
+              <path d="M3 3h5v5H3z" fill="none" stroke="currentColor" stroke-width="1.1" />
+              <path d="M2 7V2h5" fill="none" stroke="currentColor" stroke-width="1.1" />
+            </svg>
+          </button>
+          <button type="button" class="win-btn close" id="btn-win-close" title="Fechar" aria-label="Fechar">
+            <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
+              <path d="M2 2l6 6M8 2L2 8" stroke="currentColor" stroke-width="1.2" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="app" id="app">
+        <section class="view" id="view-onboarding" aria-label="Perfil">
+          <div class="onboarding-body">
+            <div class="onboarding-head">
+              <p class="step-label" data-i18n="onboardingStep">Passo 1 · Escolha como você usa o PC</p>
+              <h1 data-i18n="onboardingTitle">Como você usa este PC?</h1>
+              <p data-i18n="onboardingHint">
+                Escolha um perfil. As sugestões e a cor do app se adaptam — você pode trocar depois.
+              </p>
+            </div>
+            <div class="profile-grid" id="profile-grid" role="listbox" aria-label="Perfis"></div>
+          </div>
+          <div class="onboarding-footer">
+            <button type="button" class="btn btn-primary btn-continue" id="btn-continue" disabled data-i18n="continue">
+              Continuar
+            </button>
+            <div class="app-meta">
+              <span class="version-pill" id="onboarding-version">v0.3.2</span>
+              <button type="button" class="brand-link" id="link-brand-onboarding" data-i18n="brandLink">
+                dizodias.com
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="view-home" aria-label="Home">
+          <div class="home-scroll">
+            <header class="topbar glass-surface">
+              <div class="topbar-brand brand-lockup" aria-label="TurboPulse">
+                <img class="brand-logo" src="turbo_pulse_logo.svg" alt="" width="36" height="36" />
+                <div class="brand-text">
+                  <h1 class="brand-name" data-i18n="appName">TurboPulse</h1>
+                  <div class="profile-chip">
+                    <img id="profile-icon" class="profile-icon-sm" alt="" hidden />
+                    <small id="profile-label">—</small>
+                  </div>
+                </div>
+              </div>
+              <div class="topbar-actions">
+                <div class="mode-toggle" role="group" aria-label="Modo de uso">
+                  <button type="button" class="mode-btn is-active" id="btn-mode-normal" data-i18n="modeNormal">
+                    Simples
+                  </button>
+                  <button type="button" class="mode-btn" id="btn-mode-advanced" data-i18n="modeAdvanced">
+                    Completo
+                  </button>
+                </div>
+                <button type="button" class="ghost-btn" id="btn-log" data-i18n="openLog">Registro</button>
+                <button type="button" class="ghost-btn" id="btn-lang" data-i18n="language">EN</button>
+                <button type="button" class="ghost-btn" id="btn-change-profile" data-i18n="changeProfile">
+                  Trocar perfil
+                </button>
+              </div>
+            </header>
+
+            <div class="home-main" id="home-layout">
+              <div class="panel glass-surface panel-controls">
+                <div class="status-chip" id="status-chip">
+                  <span class="dot" aria-hidden="true"></span>
+                  <span id="status-text">Aceleração desligada</span>
+                </div>
+                <h2 id="home-headline" data-i18n="homeHeadline">Deixe o PC mais leve nesta sessão</h2>
+                <p class="lede" id="focus-mode-label">Modo Leve</p>
+                <p class="mode-hint" id="mode-hint"></p>
+                <p class="close-note" data-i18n="closeBehavior">
+                  Ao fechar o TurboPulse, tudo volta ao normal. Os ajustes são só desta sessão.
+                </p>
+
+                <div class="metrics-row">
+                  <div class="metric glass-inset">
+                    <label data-i18n="ram">Memória em uso</label>
+                    <strong id="metric-ram">—</strong>
+                    <span class="delta" id="metric-ram-delta" hidden></span>
+                  </div>
+                  <div class="metric glass-inset">
+                    <label data-i18n="processes">Programas</label>
+                    <strong id="metric-procs">—</strong>
+                    <span class="delta" id="metric-procs-delta" hidden></span>
+                  </div>
+                </div>
+
+                <h3 class="section-label" data-i18n="optionsTitle">O que pode ser pausado</h3>
+                <div class="options-list" id="options-list"></div>
+
+                <div class="cta-row cta-turbo">
+                  <button type="button" class="btn btn-secondary" id="btn-analyze" data-i18n="analyze">
+                    Analisar PC
+                  </button>
+                  <button type="button" class="btn btn-turbo" id="btn-turbo" data-i18n="turbo">
+                    Acelerar agora
+                  </button>
+                </div>
+              </div>
+
+              <div class="panel glass-surface panel-processes">
+                <div class="insights-head">
+                  <div>
+                    <h3 id="processes-heading" data-i18n="processesTitle">Programas abertos</h3>
+                    <p class="panel-sub" data-i18n="processesHint">
+                      Veja o uso e o que é seguro pausar.
+                    </p>
+                  </div>
+                  <button type="button" class="ghost-btn" id="btn-refresh-procs" data-i18n="refreshProcs">
+                    Atualizar
+                  </button>
+                </div>
+                <div class="proc-cards" id="proc-cards"></div>
+                <div class="proc-table-wrap" id="proc-table-wrap" hidden>
+                  <table class="proc-table" id="proc-table">
+                    <thead>
+                      <tr>
+                        <th data-i18n="colApp">Programa</th>
+                        <th data-i18n="colRam">Memória</th>
+                        <th data-i18n="colCpu">Processador</th>
+                        <th data-i18n="colGpu">Placa de vídeo</th>
+                        <th data-i18n="colSafe">Na aceleração</th>
+                      </tr>
+                    </thead>
+                    <tbody id="proc-body"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="panel glass-surface panel-insights" id="panel-insights">
+                <details class="insights-details" id="insights-details">
+                  <summary>
+                    <span data-i18n="insightsTitle">O que encontramos</span>
+                  </summary>
+                  <div class="insights-list" id="insights-list">
+                    <p class="insight-empty" data-i18n="insightsEmptyWait">
+                      Toque em Analisar PC ou em Acelerar agora.
+                    </p>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </div>
+
+          <div class="home-bottom">
+            <footer class="specs-card">
+              <div class="specs-head">
+                <span class="label-caps" data-i18n="specsTitle">Minhas especificações</span>
+                <span class="version-pill" id="home-version">v0.3.2</span>
+              </div>
+              <div class="hw-grid" id="hw-info">
+                <div class="hw-item">
+                  <span class="label-caps" data-i18n="lblCpu">Processador</span>
+                  <span id="hw-cpu">—</span>
+                </div>
+                <div class="hw-item">
+                  <span class="label-caps" data-i18n="lblMem">Memória</span>
+                  <span id="hw-mem">—</span>
+                </div>
+                <div class="hw-item" id="hw-gpu-wrap" hidden>
+                  <span class="label-caps" data-i18n="lblGpu">Placa de vídeo</span>
+                  <span id="hw-gpu">—</span>
+                </div>
+                <div class="hw-item">
+                  <span class="label-caps" data-i18n="lblStorage">Armazenamento</span>
+                  <span id="hw-storage">—</span>
+                </div>
+              </div>
+            </footer>
+            <button type="button" class="brand-row" id="link-brand" data-i18n="brandLink">
+              dizodias.com
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="modal-first-focus" role="dialog" aria-modal="true">
+      <div class="modal glass-surface">
+        <h3 data-i18n="firstFocusTitle">Antes de continuar</h3>
+        <p data-i18n="firstFocusBody">
+          A aceleração vale só enquanto o TurboPulse estiver aberto. Ao fechar, tudo volta ao
+          normal.
+        </p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="btn-first-cancel" data-i18n="cancel">
+            Cancelar
+          </button>
+          <button type="button" class="btn btn-primary" id="btn-first-confirm" data-i18n="firstFocusConfirm">
+            Entendi, acelerar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="modal-recovery" role="dialog" aria-modal="true">
+      <div class="modal glass-surface">
+        <h3 data-i18n="recoveryTitle">Sessão anterior interrompida</h3>
+        <p data-i18n="recoveryBody">
+          O app fechou com a aceleração ligada. Quer desfazer os ajustes da sessão anterior?
+        </p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="btn-recovery-discard" data-i18n="recoveryDiscard">
+            Ignorar
+          </button>
+          <button type="button" class="btn btn-primary" id="btn-recovery-restore" data-i18n="recoveryRestore">
+            Desfazer ajustes
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast glass-surface" id="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+---
+description: Keep product docs consistent when editing documentation
+globs: docs/**/*.md,README.md,README.pt-BR.md,AGENTS.md
+alwaysApply: false
+---
+
+# Documentation rules
+
+- Docs are the source of truth during planning; code must follow them.
+- If behavior changes, update PRODUCT/UX/SAFETY/MVP as needed in the same change set.
+- Keep PT-BR and EN READMEs aligned on facts (status, pillars, links).
+- Prefer short, actionable sections over long essays.
+- New ADRs go in `docs/planning/DECISIONS.md`.

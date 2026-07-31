@@ -1,0 +1,17 @@
+---
+description: UI/UX principles for TurboPulse friendliness and trust
+globs: public/**/*.{html,css,js},**/ui/**/*
+alwaysApply: false
+---
+
+# UX rules
+
+- Home: at most two primary CTAs (Analisar, Focus Mode).
+- One job per view; no process dump on first paint.
+- Always show Focus ON/OFF and what happens when the app closes.
+- Profile-specific Focus labels (Modo Código, Timeline, Atendimento, etc.).
+- Always provide “Ver tudo / Avançado” escape hatch.
+- Confirm medium/hard actions with consequence text.
+- Avoid adware aesthetics (scare gauges, fake scores, emoji spam).
+- Empty/error states in human language (PT-BR + EN).
+- Expose “O que fizemos nesta sessão” for trust.

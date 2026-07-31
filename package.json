@@ -1,0 +1,57 @@
+{
+  "name": "turbopulse",
+  "version": "0.3.2",
+  "description": "Session-scoped Windows performance controller — Dizodias Digital Engineering",
+  "author": "Dizodias Digital Engineering <https://dizodias.com>",
+  "license": "ISC",
+  "type": "module",
+  "main": "electron/main.js",
+  "scripts": {
+    "postinstall": "node scripts/ensure-electron.mjs",
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "dist": "electron-builder --win portable"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "build": {
+    "appId": "com.dizodias.turbopulse",
+    "productName": "TurboPulse",
+    "copyright": "Copyright © Dizodias Digital Engineering — https://dizodias.com",
+    "asar": true,
+    "compression": "maximum",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "electron/**/*",
+      "core/**/*",
+      "public/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "portable": {
+      "artifactName": "TurboPulse-Portatil.exe",
+      "requestExecutionLevel": "user",
+      "unicode": true
+    }
+  },
+  "devDependencies": {
+    "electron": "^37.10.3",
+    "electron-builder": "^26.15.3"
+  },
+  "allowScripts": {
+    "electron@37.10.3": true,
+    "electron-winstaller@5.4.0": true
+  }
+}

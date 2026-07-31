@@ -1,0 +1,17 @@
+---
+description: TurboPulse core product constraints for every session
+alwaysApply: true
+---
+
+# TurboPulse — project core
+
+- Product: session-scoped Windows **performance** controller (not a cleaner).
+- Never implement file/folder deletion or “free disk space” as a TurboPulse feature.
+- Ritual: Analyze → Insights → Act. Brand: Dizodias Turbo Suite (with TurboSpace).
+- Focus Mode applies **while the app is open**; on close, **restore/release locks by default**.
+- Persistent tweaks only with explicit user opt-in.
+- UX must stay extremely user-friendly; jargon behind details.
+- Profiles adapt radar, copy, and Focus rules (see `docs/PROFILES.md`).
+- Prefer updating `docs/*` when product behavior changes.
+- Stack target: Electron + Node + HTML/Tailwind portable `.exe` (see `docs/ARCHITECTURE.md`).
+- User-facing i18n: PT-BR + EN.

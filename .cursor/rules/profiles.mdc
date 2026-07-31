@@ -1,0 +1,16 @@
+---
+description: Profile-aware behavior when editing profile policies or onboarding
+globs: core/profiles/**/*,**/profiles/**/*,docs/PROFILES.md
+alwaysApply: false
+---
+
+# Profiles
+
+Supported profiles: Usuário comum, Gamer, Desenvolvedor, Eng. Civil, Eng. Mecânico, Odontologia, Designer Gráfico, Editor de Vídeo.
+
+- Profiles change radar priority, recipes, Focus protect/pause sets, copy, and accent color — not cleanup paths.
+- Gamer Focus = Modo FPS (frame budget), not disk cleanup.
+- Usage mode Normal/Avançado is orthogonal to profile (toggle in UI).
+- Auto-detect may suggest a profile; always confirm before switching.
+- Safer policy wins when merging hybrid profiles (post-MVP).
+- Keep policy data declarative (JSON/JS modules), not scattered magic strings in UI.
