@@ -3,7 +3,7 @@
   "version": "0.3.2",
   "description": "Session-scoped Windows performance controller — Dizodias Digital Engineering",
   "author": "Dizodias Digital Engineering <https://dizodias.com>",
-  "license": "ISC",
+  "license": "MIT",
   "type": "module",
   "main": "electron/main.js",
   "scripts": {

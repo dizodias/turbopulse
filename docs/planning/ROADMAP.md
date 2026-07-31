@@ -3,7 +3,6 @@
 ## Phase 0 — Planning
 
 - Product, UX, profiles, safety, architecture docs  
-- Cursor rules + AGENTS.md  
 - Align naming and session model  
 
 **Exit:** stakeholders agree on Focus Mode restore-by-default + profile list. ✅

@@ -20,12 +20,11 @@
 - [ ] Critérios de build portátil e elevação admin  
 - [ ] Iniciar Phase 1 (skeleton) só após aceite do MVP.md  
 
-## Como usar este repo no Cursor
+## Como contribuir neste repo
 
 1. Abrir a pasta `TurboPulse` como workspace.  
-2. As rules em `.cursor/rules/` guiam o agente.  
-3. Ler `AGENTS.md` + `docs/PRODUCT.md` antes de implementar.  
-4. Mudanças de produto → atualizar docs primeiro.
+2. Ler `docs/PRODUCT.md` (e demais docs em `docs/`) antes de implementar.  
+3. Mudanças de produto → atualizar docs primeiro.
 
 ## Perguntas em aberto
 

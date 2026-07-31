@@ -37,6 +37,8 @@ ehthumbs.db
 # Editors / IDEs
 .idea/
 .vscode/
+.cursor/
+AGENTS.md
 *.swp
 *.swo
 *~

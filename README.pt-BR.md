@@ -121,9 +121,6 @@ TurboPulse/
 | [docs/MVP.md](docs/MVP.md) | Escopo do MVP e critérios de aceite |
 | [docs/SAFETY.md](docs/SAFETY.md) | Segurança de processos e contrato de restore |
 | [docs/planning/ROADMAP.md](docs/planning/ROADMAP.md) | Roadmap por fases |
-| [AGENTS.md](AGENTS.md) | Instruções para agentes de IA neste repo |
-
-Rules do Cursor: [`.cursor/rules/`](.cursor/rules/).
 
 ## Status
 
@@ -131,4 +128,4 @@ Rules do Cursor: [`.cursor/rules/`](.cursor/rules/).
 
 ## Licença
 
-ISC — © Dizodias Digital Engineering
+[MIT](LICENSE) — © 2026 Lucas Geisler Dias
