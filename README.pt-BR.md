@@ -1,5 +1,8 @@
 # TurboPulse
 
+[![CI](https://github.com/dizodias/turbopulse/actions/workflows/ci.yml/badge.svg)](https://github.com/dizodias/turbopulse/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
 > Controlador de desempenho Windows com escopo de sessão — analisa boot e ruído em background, age com segurança, Focus Mode enquanto o app estiver aberto.
 
 **Autoria:** [Dizodias Digital Engineering](https://dizodias.com)  
@@ -108,6 +111,15 @@ TurboPulse/
 | `npm start` | Executa o app Electron |
 | `npm run dev` | Executa com DevTools |
 | `npm run dist` | Gera o executável portátil para Windows |
+| `npm test` | Testes unitários (Node test runner) |
+
+## Testes
+
+A camada de segurança é a parte que nunca pode errar, então é ela que está coberta por testes: a lista de proteção global (processos do sistema, de segurança e do próprio app nunca são alvo), as listas de proteção de cada perfil, a regra de opt-in para ações pesadas, a integridade dos perfis (nenhum perfil pode pausar um processo protegido) e a ordenação dos insights. O CI roda os testes em Windows e Linux a cada push.
+
+```bash
+npm test
+```
 
 ## Documentação
 

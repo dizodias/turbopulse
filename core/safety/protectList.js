@@ -58,6 +58,7 @@ export const GLOBAL_PROTECT = new Set(
 export function normalizeProcessName(name) {
   if (!name) return '';
   return String(name)
+    .trim()
     .replace(/\.exe$/i, '')
     .trim()
     .toLowerCase();

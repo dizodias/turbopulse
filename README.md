@@ -1,5 +1,8 @@
 # TurboPulse
 
+[![CI](https://github.com/dizodias/turbopulse/actions/workflows/ci.yml/badge.svg)](https://github.com/dizodias/turbopulse/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
 > Session-scoped Windows performance controller — analyze boot & background noise, act safely, Focus Mode while the app is open.
 
 **Author:** [Dizodias Digital Engineering](https://dizodias.com)  
@@ -108,6 +111,15 @@ TurboPulse/
 | `npm start` | Run Electron app |
 | `npm run dev` | Run with DevTools |
 | `npm run dist` | Build portable Windows executable |
+| `npm test` | Unit tests (Node test runner) |
+
+## Tests
+
+The safety layer is the part that must never be wrong, so it is the part under test: the global protect list (OS, security and self processes can never be targeted), profile protect lists, the opt-in rule for hard actions, profile integrity (no profile may pause a protected process) and insight ranking. CI runs the suite on Windows and Linux on every push.
+
+```bash
+npm test
+```
 
 ## Documentation
 
